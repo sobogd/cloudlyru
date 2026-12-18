@@ -97,9 +97,11 @@ jobs:
           # Почта. Ключ шифрования паролей аккаунтов — обязательный секрет репозитория;
           # без него раздел работает, но добавить аккаунт нельзя (ручки создания в API нет).
           MAIL_SECRET_KEY: ${{ secrets.MAIL_SECRET_KEY }}
-          # Синхронизация с серверами почты. `|| 'true'` — как у CONVERT_PHOTO_PARALLEL:
-          # без явного секрета берём рабочее значение, а не пустоту.
-          MAIL_SYNC_ENABLED: ${{ secrets.MAIL_SYNC_ENABLED || 'true' }}
+          # Синхронизация с серверами почты. По умолчанию ВЫКЛЮЧЕНА: почту тянет
+          # mailbox-server (телефонный клиент), а CloudlyRu остаётся хранилищем/веб-частью —
+          # два прохода по одним и тем же ящикам удваивали лимит и держали дубли.
+          # Включить обратно: gh secret set MAIL_SYNC_ENABLED --body true
+          MAIL_SYNC_ENABLED: ${{ secrets.MAIL_SYNC_ENABLED || 'false' }}
           # Токен ручки приёма почты от своего Postfix. Ручка без сессии, поэтому токен
           # обязателен; снаружи путь ещё закрыт в nginx.
           MAIL_INBOUND_TOKEN: ${{ secrets.MAIL_INBOUND_TOKEN }}
